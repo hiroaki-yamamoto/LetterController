@@ -8,31 +8,32 @@
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
     <GenerateProgramFile>false</GenerateProgramFile>
+    <RimWorldDir Condition="'$(RimWorldDir)' == '' and '$(RIMWORLD_DIR)' != ''">$([MSBuild]::EnsureTrailingSlash('$(RIMWORLD_DIR)'))</RimWorldDir>
+    <RimWorldDir Condition="'$(RimWorldDir)' == '' and Exists('..\..\..\Assembly-CSharp.dll')">$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '..\..\..'))</RimWorldDir>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.10.0-preview-24080-01" />
-    <PackageReference Include="MSTest.TestAdapter" Version="3.1.1" />
-    <PackageReference Include="MSTest.TestFramework" Version="3.1.1" />
+    <PackageReference Include="Lib.Harmony" Version="3.0.0-rc.10" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageReference Include="MSTest.TestAdapter" Version="4.5.3" />
+    <PackageReference Include="MSTest.TestFramework" Version="4.5.3" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\LetterController\LetterController.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Reference Include="0Harmony">
-      <HintPath>..\..\..\..\..\workshop\content\294100\2009463077\1.7\Assemblies\0Harmony.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="Assembly-CSharp">
-      <HintPath>..\..\..\Assembly-CSharp.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="UnityStubs">
-      <HintPath>..\..\..\UnityStubs.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
+  <ItemGroup Condition="'$(RimWorldDir)' != ''">
+    <None Include="$(RimWorldDir)Assembly-CSharp.dll" Condition="Exists('$(RimWorldDir)Assembly-CSharp.dll')">
+      <Link>Assembly-CSharp.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>Never</CopyToPublishDirectory>
+    </None>
+    <None Include="$(RimWorldDir)UnityStubs.dll" Condition="Exists('$(RimWorldDir)UnityStubs.dll')">
+      <Link>UnityStubs.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>Never</CopyToPublishDirectory>
+    </None>
   </ItemGroup>
 
 </Project>
